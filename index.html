@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Listen to the Kaisetupmusic welcome track.">
+  <title>Kaisetupmusic — Welcome</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101014;
+      color: #f7f5fa;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(147, 91, 255, .22), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(39, 177, 174, .12), transparent 42%),
+        #101014;
+    }
+    main { width: min(100%, 520px); }
+    .brand { display: flex; align-items: center; gap: 12px; margin: 0 0 22px 4px; color: #d7d1e2; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-mark { width: 10px; height: 10px; border-radius: 50%; background: #b28aff; box-shadow: 0 0 18px #a77cff; }
+    .card {
+      overflow: hidden;
+      padding: clamp(24px, 7vw, 42px);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(38, 34, 48, .96), rgba(24, 23, 30, .96));
+      box-shadow: 0 28px 90px rgba(0,0,0,.42);
+    }
+    .art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1.55;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #7550b9, #29243b 58%, #1a777c);
+    }
+    .art::before, .art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; width: 220px; height: 220px; }
+    .art::after { width: 310px; height: 310px; }
+    .disc { position: relative; z-index: 1; display: grid; place-items: center; width: 112px; height: 112px; border: 1px solid rgba(255,255,255,.36); border-radius: 50%; background: rgba(15,13,22,.55); box-shadow: 0 8px 40px rgba(0,0,0,.24); }
+    .disc svg { width: 38px; height: 38px; }
+    h1 { margin: 30px 0 6px; font-size: clamp(1.7rem, 6vw, 2.25rem); letter-spacing: -.045em; }
+    .subtitle { margin: 0; color: #b7b1c1; font-size: 1rem; }
+    .player { margin-top: 28px; }
+    audio { display: block; width: 100%; height: 48px; }
+    .hint { margin: 13px 0 0; color: #aaa4b4; font-size: .84rem; line-height: 1.5; }
+    .footer { margin: 20px 4px 0; color: #85808e; font-size: .8rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand"><span class="brand-mark" aria-hidden="true"></span>Kaisetupmusic</p>
+    <section class="card" aria-labelledby="track-title">
+      <div class="art" aria-hidden="true">
+        <div class="disc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+      </div>
+      <h1 id="track-title">Welcome</h1>
+      <p class="subtitle">Your Kaisetupmusic listening experience starts here.</p>
+      <div class="player">
+        <audio id="welcome-audio" controls autoplay playsinline preload="metadata">
+          <source src="welcome_interface.mp3" type="audio/mpeg">
+          Your browser does not support audio playback. Please try a modern browser.
+        </audio>
+        <p class="hint" id="playback-hint" role="status">If playback doesn't start automatically, press play above. Browsers may require a tap or click before audio can play.</p>
+      </div>
+    </section>
+    <p class="footer">A little music for your setup.</p>
+  </main>
+  <script>
+    const audio = document.getElementById('welcome-audio');
+    const hint = document.getElementById('playback-hint');
+    audio.play().then(() => {
+      hint.textContent = 'Enjoy listening.';
+    }).catch(() => {
+      // Autoplay may be blocked until the visitor interacts with the page.
+      hint.textContent = 'Press play to start listening. Your browser may require a tap or click before audio can play.';
+    });
+    audio.addEventListener('error', () => {
+      hint.textContent = 'The audio could not be loaded. Please try again later.';
+    });
+  </script>
+</body>
+</html>
