@@ -21,31 +21,13 @@
       display: grid;
       place-items: center;
       padding: 28px;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(147, 91, 255, .22), transparent 48%),
-        radial-gradient(ellipse at 100% 100%, rgba(39, 177, 174, .12), transparent 42%),
-        #101014;
+      background: radial-gradient(ellipse at 50% 0%, rgba(147, 91, 255, .22), transparent 48%), radial-gradient(ellipse at 100% 100%, rgba(39, 177, 174, .12), transparent 42%), #101014;
     }
     main { width: min(100%, 520px); }
     .brand { display: flex; align-items: center; gap: 12px; margin: 0 0 22px 4px; color: #d7d1e2; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
     .brand-mark { width: 10px; height: 10px; border-radius: 50%; background: #b28aff; box-shadow: 0 0 18px #a77cff; }
-    .card {
-      overflow: hidden;
-      padding: clamp(24px, 7vw, 42px);
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(38, 34, 48, .96), rgba(24, 23, 30, .96));
-      box-shadow: 0 28px 90px rgba(0,0,0,.42);
-    }
-    .art {
-      position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 1.55;
-      overflow: hidden;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #7550b9, #29243b 58%, #1a777c);
-    }
+    .card { overflow: hidden; padding: clamp(24px, 7vw, 42px); border: 1px solid rgba(255,255,255,.1); border-radius: 28px; background: linear-gradient(145deg, rgba(38, 34, 48, .96), rgba(24, 23, 30, .96)); box-shadow: 0 28px 90px rgba(0,0,0,.42); }
+    .art { position: relative; display: grid; place-items: center; aspect-ratio: 1.55; overflow: hidden; border-radius: 20px; background: linear-gradient(135deg, #7550b9, #29243b 58%, #1a777c); }
     .art::before, .art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; width: 220px; height: 220px; }
     .art::after { width: 310px; height: 310px; }
     .disc { position: relative; z-index: 1; display: grid; place-items: center; width: 112px; height: 112px; border: 1px solid rgba(255,255,255,.36); border-radius: 50%; background: rgba(15,13,22,.55); box-shadow: 0 8px 40px rgba(0,0,0,.24); }
@@ -55,6 +37,9 @@
     .player { margin-top: 28px; }
     audio { display: block; width: 100%; height: 48px; }
     .hint { margin: 13px 0 0; color: #aaa4b4; font-size: .84rem; line-height: 1.5; }
+    .play-button { display: none; width: 100%; margin-top: 14px; padding: 14px 18px; border: 0; border-radius: 14px; background: #b28aff; color: #17121f; font: inherit; font-weight: 700; cursor: pointer; }
+    .play-button:hover { background: #c4a6ff; }
+    .play-button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
     .footer { margin: 20px 4px 0; color: #85808e; font-size: .8rem; text-align: center; }
   </style>
 </head>
@@ -76,7 +61,8 @@
           <source src="welcome_interface.mp3" type="audio/mpeg">
           Your browser does not support audio playback. Please try a modern browser.
         </audio>
-        <p class="hint" id="playback-hint" role="status">If playback doesn't start automatically, press play above. Browsers may require a tap or click before audio can play.</p>
+        <button class="play-button" id="play-button" type="button">▶&nbsp; Play with sound</button>
+        <p class="hint" id="playback-hint" role="status" aria-live="polite">Trying to start playback. If your browser blocks autoplay, press play above.</p>
       </div>
     </section>
     <p class="footer">A little music for your setup.</p>
@@ -84,13 +70,28 @@
   <script>
     const audio = document.getElementById('welcome-audio');
     const hint = document.getElementById('playback-hint');
+    const playButton = document.getElementById('play-button');
+
+    // Try audible autoplay. Browsers may require a genuine visitor interaction.
     audio.play().then(() => {
       hint.textContent = 'Enjoy listening.';
     }).catch(() => {
-      // Autoplay may be blocked until the visitor interacts with the page.
-      hint.textContent = 'Press play to start listening. Your browser may require a tap or click before audio can play.';
+      playButton.style.display = 'block';
+      hint.textContent = 'Your browser blocked automatic playback. Tap the button to start the music.';
     });
+
+    playButton.addEventListener('click', async () => {
+      try {
+        await audio.play();
+        playButton.style.display = 'none';
+        hint.textContent = 'Enjoy listening.';
+      } catch {
+        hint.textContent = 'Playback could not start. Please use the audio player controls or try again.';
+      }
+    });
+
     audio.addEventListener('error', () => {
+      playButton.style.display = 'none';
       hint.textContent = 'The audio could not be loaded. Please try again later.';
     });
   </script>
